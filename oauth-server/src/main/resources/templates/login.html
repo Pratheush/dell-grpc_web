@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <script th:src="@{/js/login.js}" defer></script>
+
+    <!-- <link rel="stylesheet" href="./css/login.css">-->
+</head>
+<body>
+<div class="login-wrapper">
+    <div class="login-box">
+        <h2>Welcome Back</h2>
+        <form th:action="@{/login}" method="post" id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter Username" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+            </div>
+
+            <button type="submit" class="login-btn hidden" id="loginBtn">Login</button>
+
+            <div class="error-bar" th:if="${param.error}">
+                Invalid username or password
+            </div>
+            <div class="logout-bar" th:if="${param.logout}">
+                You have been logged out successfully
+            </div>
+        </form>
+        <footer>
+            @ Code with Raj - 2026 Secure Authorization Server
+        </footer>
+    </div>
+</div>
+</body>
+</html>

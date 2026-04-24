@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: oauth-server
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./data/usersdb
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+  security:
+    oauth2:
+      authorizationserver:
+        client:
+          my-oidc-client:
+            registration:
+              client-id: "oidc-stock-trading-client"
+              client-secret: "{noop}client-secret"
+              client-authentication-methods:
+                - "client_secret_basic"
+              authorization-grant-types:
+                - "authorization_code"
+                - "refresh_token"
+              redirect-uris:
+                - "http://localhost:8081/login/oauth2/code/my-oidc-stock-trading-client"
+              scopes:
+                - "openid"
+                - "user.read"
+                - "user.write"
+                - "profile"
+            require-authorization-consent: false
+  sql:
+    init:
+      mode: always
+      platform: org.hibernate.dialect.H2Dialect
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+
+
+
+server:
+  port: 8082
+
+  servlet:
+    session:
+      cookie:
+        name: OAUTHSESSIONID
+        http-only: true
+        secure: false
+        path: /
+        #max-age: 3600
+        same-site: lax
+
+logging:
+  level:
+    org.springframework.security : DEBUG

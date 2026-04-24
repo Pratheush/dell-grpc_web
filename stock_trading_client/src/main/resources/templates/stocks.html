@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock Lookup</title>
+     <link rel="stylesheet" th:href="@{/css/stocks.css}">
+    <script th:src="@{/js/stocks.js}" defer></script>
+
+    <!--<link rel="stylesheet" href="/css/stocks.css">
+    <script src="/js/stocks.js" defer></script>-->
+</head>
+<body>
+<div class="stock-container">
+    <h2>Stock Lookup</h2>
+    <form th:action="@{/stocks}" method="get" id="stockForm">
+        <div class="form-group">
+            <label for="stockSymbol">Stock Symbol</label>
+            <input type="text" id="stockSymbol" name="stockSymbol" placeholder="Enter Stock Symbol" required>
+        </div>
+        <button type="submit" id="submitBtn" class="submit-btn" style="display:none;">Submit</button>
+    </form>
+
+    <!-- Result section -->
+    <div id="stockResult" class="result-box" th:if="${stock != null}">
+        <p><strong>ID:</strong> <span th:text="${stock.id}"></span></p>
+        <p><strong>Symbol:</strong> <span th:text="${stock.stockSymbol}"></span></p>
+        <p><strong>Price:</strong> <span th:text="${stock.price}"></span></p>
+        <p><strong>Currency:</strong> <span th:text="${stock.currency}"></span></p>
+        <p><strong>Last Updated:</strong> <span th:text="${stock.lastUpdated}"></span></p>
+    </div>
+</div>
+</body>
+</html>

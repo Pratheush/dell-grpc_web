@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="stock_trading_server-0.0.1-SNAPSHOT">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/../grpc/stock_trading_server/target/stock_trading_server-0.0.1-SNAPSHOT.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

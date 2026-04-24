@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/grpc_web.iml" filepath="$PROJECT_DIR$/.idea/grpc_web.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../grpc/stock_trading_server/src/main/main.iml" filepath="$PROJECT_DIR$/../grpc/stock_trading_server/src/main/main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/stock_trading_server/stock_trading_server.iml" filepath="$PROJECT_DIR$/stock_trading_server/stock_trading_server.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../grpc/stock_trading_server/target/target.iml" filepath="$PROJECT_DIR$/../grpc/stock_trading_server/target/target.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../grpc/stock_trading_server/src/test/test.iml" filepath="$PROJECT_DIR$/../grpc/stock_trading_server/src/test/test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/oauth-server/src/test/test2.iml" filepath="$PROJECT_DIR$/oauth-server/src/test/test2.iml" />
+    </modules>
+  </component>
+</project>
