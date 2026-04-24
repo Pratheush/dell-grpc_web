@@ -32,7 +32,7 @@ public class StockTradingSecurity {
      *      - allRequests().denyAll() → deny everything else by default.
      * oauth2ResourceServer().jwt() → Configures this gRPC server as an OAuth2 resource server that validates JWT tokens.
      * It uses the jwk-set-uri and issuer-uri from application.properties to validate tokens.
-     * This ensures only authenticated clients (with valid tokens from your oauth_server) can call GetStockPrice.
+     * Why needed: This ensures only authenticated clients (with valid tokens from your oauth_server) can call GetStockPrice.
      * @param grpcSecurity
      * @return
      * @throws Exception
