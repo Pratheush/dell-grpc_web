@@ -33,6 +33,20 @@ public class SecurityConfig {
         return new CustomUserDetailsService(userRepo);
     }
 
+    /**
+     * You have two filter chains:
+     * authorizationServerSecurityFilterChain (Order 1)
+     * Purpose: Handles OAuth2 Authorization Server endpoints (/oauth2/authorize, /oauth2/token, etc.).
+     * Configures:
+     * - OAuth2AuthorizationServerConfigurer → sets up authorization server + OIDC support.
+     * - .authorizeHttpRequests().anyRequest().authenticated() → all auth server endpoints require authentication.
+     * - .csrf().ignoringRequestMatchers(...) → disables CSRF for token endpoints.
+     * - .formLogin(loginPage("/login")) → uses your custom login page.
+     * 👉 This chain ensures your OAuth2 server logic works correctly.
+     * @param httpSecurity
+     * @return
+     * @throws Exception
+     */
     @Bean
     @Order(1)
     public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity httpSecurity) throws Exception {
@@ -54,6 +68,18 @@ public class SecurityConfig {
         return httpSecurity.build();
     }
 
+    /**
+     * defaultSecurityFilterChain (Order 2)
+     * Purpose: Handles your app’s normal web endpoints (like /login, static resources).
+     * Configures:
+     *  - .authorizeHttpRequests().requestMatchers("/login","/error","/css/**","/js/**","/image/**").permitAll() → allows login page and static files without authentication.
+     *  - .formLogin(loginPage("/login").permitAll()) → ensures unauthenticated users are redirected to your custom login page.
+     *  - .authenticationProvider(authenticationProvider()) → plugs in your custom user authentication logic.
+     * 👉 This chain ensures your login page and static resources are accessible.
+      * @param httpSecurity
+     * @return
+     * @throws Exception
+     */
     @Bean
     @Order(2)
     public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity httpSecurity) throws Exception {
@@ -68,12 +94,20 @@ public class SecurityConfig {
         return httpSecurity.build();
     }
 
+    /**
+     * PasswordEncoder: BCrypt encoder for hashing passwords securely.
+     * @return
+     */
     @Bean
     PasswordEncoder passwordEncoder() {
         //return PasswordEncoderFactories.createDelegatingPasswordEncoder();
         return new BCryptPasswordEncoder();
     }
 
+    /**
+     * OAuth2TokenCustomizer<JwtEncodingContext>: Adds authorities claim into JWT access tokens so resource servers know user roles.
+     * @return
+     */
     @Bean
     public OAuth2TokenCustomizer<JwtEncodingContext> tokenCustomizer() {
         return jwtEncodingContext -> {
@@ -87,6 +121,11 @@ public class SecurityConfig {
         };
     }
 
+    /**
+     * AuthenticationProvider: Integrates with your custom user details service for authentication.
+     * AuthenticationProvider: Uses DaoAuthenticationProvider with your CustomUserDetailsService + PasswordEncoder to authenticate users.
+     * @return
+     */
     @Bean
     public AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider(customUserDetailsService());

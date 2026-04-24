@@ -1,39 +1,42 @@
 spring:
   application:
-    name: oauth-server
+    name: oauth-server  # Name of your Spring Boot application (used in logs, context)
   datasource:
-    driver-class-name: org.h2.Driver
-    url: jdbc:h2:file:./data/usersdb
-    username: sa
-    password:
+    driver-class-name: org.h2.Driver  # JDBC driver for H2
+    url: jdbc:h2:file:./data/usersdb  # DB connection URL
+    username: sa  # DB username
+    password:     # DB password
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: validate  # Auto-create/update tables based on entities (good for dev, not prod)
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
-    database-platform: org.hibernate.dialect.H2Dialect
-    show-sql: true
+        # Ensures table/column names match exactly your entity field names (no camelCase → snake_case conversion)
+    database-platform: org.hibernate.dialect.H2Dialect  # Database dialect for H2
+    show-sql: true    # Print SQL queries in logs (useful for debugging)
   security:
     oauth2:
       authorizationserver:
         client:
-          my-oidc-client:
+          my-oidc-client:     # Defines one OAuth2 client
             registration:
-              client-id: "oidc-stock-trading-client"
-              client-secret: "{noop}client-secret"
+              client-id: "oidc-stock-trading-client"    # Public identifier for client
+              client-secret: "{noop}client-secret"      # Secret (noop = plain text, dev only)
               client-authentication-methods:
-                - "client_secret_basic"
+                - "client_secret_basic"               # How client authenticates with server
               authorization-grant-types:
-                - "authorization_code"
-                - "refresh_token"
+                - "authorization_code"          # Standard OAuth2 flow
+                - "refresh_token"               # Allows refreshing access tokens
               redirect-uris:
                 - "http://localhost:8081/login/oauth2/code/my-oidc-stock-trading-client"
+                # Where client app will receive the authorization code
               scopes:
-                - "openid"
+                - "openid"      # Required for OIDC
                 - "user.read"
                 - "user.write"
                 - "profile"
             require-authorization-consent: false
+            # If true, user sees consent screen; false = skip consent
   sql:
     init:
       mode: always
@@ -44,18 +47,18 @@ spring:
 
 
 server:
-  port: 8082
+  port: 8082    # OAuth2 server runs on port 8082
 
   servlet:
     session:
       cookie:
-        name: OAUTHSESSIONID
-        http-only: true
-        secure: false
+        name: OAUTHSESSIONID      # Custom cookie name
+        http-only: true           # Prevent JS access to cookie
+        secure: false             # Allow HTTP (set true in prod with HTTPS)
         path: /
         #max-age: 3600
-        same-site: lax
+        same-site: lax            # Prevent CSRF but allow some cross-site usage
 
 logging:
   level:
-    org.springframework.security : DEBUG
+    org.springframework.security : DEBUG      # Debug logs for Spring Security
